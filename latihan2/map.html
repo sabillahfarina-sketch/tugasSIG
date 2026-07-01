@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ac8d2e02a439f19fa8b73a8a1afcbe2f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ac8d2e02a439f19fa8b73a8a1afcbe2f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ac8d2e02a439f19fa8b73a8a1afcbe2f = L.map(
+                "map_ac8d2e02a439f19fa8b73a8a1afcbe2f",
+                {
+                    center: [-5.5093, 122.840992],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_221bdcbdfb2c09dc9ac115bc975f3b4f = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_221bdcbdfb2c09dc9ac115bc975f3b4f.addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+
+        function geo_json_185c69b24de62ad840e1f8473b9397ce_onEachFeature(feature, layer) {
+
+            layer.on({
+            });
+        };
+        var geo_json_185c69b24de62ad840e1f8473b9397ce = L.geoJson(null, {
+                onEachFeature: geo_json_185c69b24de62ad840e1f8473b9397ce_onEachFeature,
+            
+            ...{
+}
+        });
+
+        function geo_json_185c69b24de62ad840e1f8473b9397ce_add (data) {
+            geo_json_185c69b24de62ad840e1f8473b9397ce
+                .addData(data);
+        }
+            geo_json_185c69b24de62ad840e1f8473b9397ce_add({"bbox": [-597156376.0, -5510944.0, -597154393.0, -5502506.0], "features": [{"bbox": [-597154393.0, -5502506.0, -597154393.0, -5502506.0], "geometry": {"coordinates": [-597154393.0, -5502506.0], "type": "Point"}, "id": "0", "properties": {"latitude": -5502506, "longitude": -597154393, "nama": "a"}, "type": "Feature"}, {"bbox": [-597156376.0, -5510944.0, -597156376.0, -5510944.0], "geometry": {"coordinates": [-597156376.0, -5510944.0], "type": "Point"}, "id": "1", "properties": {"latitude": -5510944, "longitude": -597156376, "nama": "b"}, "type": "Feature"}], "type": "FeatureCollection"});
+        geo_json_185c69b24de62ad840e1f8473b9397ce.setStyle(function(feature) {return feature.properties.style;});
+
+        
+    
+            geo_json_185c69b24de62ad840e1f8473b9397ce.addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            var marker_d29302c25f56937eafe4ca85c0b0c2b2 = L.marker(
+                [-5.502469, 122.845652],
+                {
+}
+            ).addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            marker_d29302c25f56937eafe4ca85c0b0c2b2.bindTooltip(
+                `<div>
+                     smp 1 pasarwajo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d0391b4ca528cd825241d2e8d5477f2e = L.marker(
+                [-5.496756, 122.84589],
+                {
+}
+            ).addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            marker_d0391b4ca528cd825241d2e8d5477f2e.bindTooltip(
+                `<div>
+                     Puskesmas Pasarwajo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var polygon_e67c5ea94526cee078c3fc8742db4bee = L.polygon(
+                [[-5.489348, 122.842981], [-5.48855, 122.812275], [-5.496638, 122.811837], [-5.498461, 122.841386]],
+                {"bubblingMouseEvents": true, "color": "kuning", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            polygon_e67c5ea94526cee078c3fc8742db4bee.bindTooltip(
+                `<div>
+                     banabungi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            tile_layer_221bdcbdfb2c09dc9ac115bc975f3b4f.addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            geo_json_185c69b24de62ad840e1f8473b9397ce.addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            var poly_line_c7125c99b318aa70bf27cd93648f070b = L.polyline(
+                [[-5.503118, 122.838462], [-5.494064, 122.841675], [-5.483791, 122.845682], [-5.471274, 122.852006], [-5.468408, 122.853004], [-5.467925, 122.850756]],
+                {"bubblingMouseEvents": true, "color": "hitam", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "hitam", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            poly_line_c7125c99b318aa70bf27cd93648f070b.bindTooltip(
+                `<div>
+                     rute banabungi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_eb2091fdb87d56e747c763090fbfd60e = L.polyline(
+                [[-5.503118, 122.838462], [-5.494064, 122.841675], [-5.483791, 122.845682], [-5.471274, 122.852006], [-5.468408, 122.853004], [-5.467925, 122.850756]],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "black", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 7}
+            ).addTo(map_ac8d2e02a439f19fa8b73a8a1afcbe2f);
+        
+    
+            poly_line_eb2091fdb87d56e747c763090fbfd60e.bindTooltip(
+                `<div>
+                     rute banabungi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
