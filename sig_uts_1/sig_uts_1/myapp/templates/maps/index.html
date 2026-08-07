@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Peta Ambon</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin:20px;
+}
+
+#map{
+    height:500px;
+    margin-top:20px;
+    border:1px solid #ccc;
+}
+
+input{
+    padding:8px;
+    width:180px;
+}
+
+button{
+    padding:8px 20px;
+}
+
+.checkbox-group{
+    margin-top:15px;
+}
+
+.checkbox-group input{
+    width:auto;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<h2>Input Titik Koordinat Ambon</h2>
+
+
+<label>Latitude</label>
+<input type="text" id="lat" placeholder="-3.6954">
+
+
+<label>Longitude</label>
+<input type="text" id="lng" placeholder="128.1814">
+
+
+<button onclick="tampilkanMarker()">
+OK
+</button>
+
+
+<div class="checkbox-group">
+
+<b>Filter :</b>
+
+<br>
+
+<input type="checkbox" id="masjid" checked onchange="filterMarker()">
+<label>Masjid</label>
+
+
+<input type="checkbox" id="sekolah" checked onchange="filterMarker()">
+<label>Sekolah</label>
+
+
+<input type="checkbox" id="lapangan" checked onchange="filterMarker()">
+<label>Lapangan</label>
+
+
+<br><br>
+
+
+<input type="checkbox" id="polygon" checked onchange="tampilLayer()">
+<label>Polygon</label>
+
+
+<input type="checkbox" id="polyline" checked onchange="tampilLayer()">
+<label>Polyline</label>
+<input type="checkbox" id="polygon" checked onchange="tampilLayer()">
+<label>Polygon</label>
+
+<input type="checkbox" id="polyline" checked onchange="tampilLayer()">
+<label>Polyline</label>
+
+<br><br>
+
+<label>Warna Polygon :</label>
+<select id="warnaPolygon" onchange="ubahWarnaPolygon()">
+    <option value="blue">Biru</option>
+    <option value="red">Merah</option>
+    <option value="green">Hijau</option>
+    <option value="yellow">Kuning</option>
+    <option value="purple">Ungu</option>
+    <option value="black">Hitam</option>
+</select>
+
+&nbsp;&nbsp;
+
+<label>Warna Polyline :</label>
+<select id="warnaPolyline" onchange="ubahWarnaPolyline()">
+    <option value="red">Merah</option>
+    <option value="blue">Biru</option>
+    <option value="green">Hijau</option>
+    <option value="yellow">Kuning</option>
+    <option value="purple">Ungu</option>
+    <option value="black">Hitam</option>
+</select>
+
+</div>
+
+</div>
+
+
+<div id="map"></div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<script>
+
+
+// =========================
+// Membuat Peta
+// =========================
+
+
+var map = L.map('map')
+.setView([-3.6954,128.1814],13);
+
+
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+attribution:'© OpenStreetMap'
+}
+).addTo(map);
+
+
+
+// =========================
+// Variabel
+// =========================
+
+
+var markerInput;
+
+var markers=[];
+
+var polygon=null;
+
+var polygon2=null;
+
+var polyline=null;
+
+
+
+// =========================
+// Data Lokasi
+// =========================
+
+
+var dataLokasi=[
+
+
+{
+nama:"Masjid Al-Fatah",
+kategori:"masjid",
+lat:-3.6954,
+lng:128.1814
+},
+
+
+{
+nama:"Masjid Raya An-Nur",
+kategori:"masjid",
+lat:-3.7000,
+lng:128.1860
+},
+
+
+{
+nama:"Masjid Jami Ambon",
+kategori:"masjid",
+lat:-3.6918,
+lng:128.1795
+},
+
+
+{
+nama:"SMA Negeri 1 Ambon",
+kategori:"sekolah",
+lat:-3.6895,
+lng:128.1905
+},
+
+
+{
+nama:"SMP Negeri 4 Ambon",
+kategori:"sekolah",
+lat:-3.6925,
+lng:128.1845
+},
+
+
+{
+nama:"SD Negeri 2 Ambon",
+kategori:"sekolah",
+lat:-3.6875,
+lng:128.1875
+},
+
+
+{
+nama:"Lapangan Merdeka",
+kategori:"lapangan",
+lat:-3.6978,
+lng:128.1782
+},
+
+
+{
+nama:"Lapangan Pattimura",
+kategori:"lapangan",
+lat:-3.6905,
+lng:128.1765
+},
+
+
+{
+nama:"Lapangan Mandala",
+kategori:"lapangan",
+lat:-3.6942,
+lng:128.1890
+}
+
+
+];
+
+
+
+
+
+// =========================
+// Marker Input Manual
+// =========================
+
+
+function tampilkanMarker(){
+
+
+var lat=parseFloat(
+document.getElementById("lat").value
+);
+
+
+var lng=parseFloat(
+document.getElementById("lng").value
+);
+
+
+
+if(isNaN(lat)||isNaN(lng)){
+
+alert("Koordinat tidak valid");
+
+return;
+
+}
+
+
+
+if(markerInput){
+
+map.removeLayer(markerInput);
+
+}
+
+
+
+markerInput=L.marker([lat,lng])
+.addTo(map)
+.bindPopup(
+"Koordinat Input<br>"+
+lat+","+lng
+)
+.openPopup();
+
+
+
+map.setView([lat,lng],16);
+
+
+}
+
+
+
+
+
+
+// =========================
+// Filter Marker
+// =========================
+
+
+function filterMarker(){
+
+
+markers.forEach(function(m){
+
+map.removeLayer(m);
+
+});
+
+
+markers=[];
+
+
+
+var masjid=
+document.getElementById("masjid").checked;
+
+
+var sekolah=
+document.getElementById("sekolah").checked;
+
+
+var lapangan=
+document.getElementById("lapangan").checked;
+
+
+
+
+dataLokasi.forEach(function(lokasi){
+
+
+if(
+
+(lokasi.kategori=="masjid" && masjid)
+
+||
+
+(lokasi.kategori=="sekolah" && sekolah)
+
+||
+
+(lokasi.kategori=="lapangan" && lapangan)
+
+)
+
+{
+
+
+var marker=L.marker(
+[lokasi.lat,lokasi.lng]
+)
+.addTo(map)
+.bindPopup(
+"<b>"+lokasi.nama+"</b><br>"+
+"Kategori : "+lokasi.kategori
+);
+
+
+
+markers.push(marker);
+
+
+}
+
+
+});
+
+
+}
+
+
+
+
+
+
+// =========================
+// Polygon & Polyline
+// =========================
+
+
+function tampilLayer(){
+
+
+
+if(polygon){
+
+map.removeLayer(polygon);
+
+}
+if(polygon2){
+
+map.removeLayer(polygon2);
+
+}
+
+if(polyline){
+
+map.removeLayer(polyline);
+
+}
+
+
+
+
+
+if(document.getElementById("polygon").checked){
+
+
+polygon=L.polygon([
+
+[-3.6954,128.1814],
+
+[-3.7000,128.1860],
+
+[-3.6918,128.1795]
+
+
+],{
+
+
+color: document.getElementById("warnaPolygon").value,
+
+fillColor: document.getElementById("warnaPolygon").value,
+
+fillOpacity:0.4
+
+
+})
+.addTo(map);
+
+
+
+polygon.bindPopup(`
+<b>Area Polygon</b><br><br>
+
+<b>Luas Wilayah :</b> ± 1,8 km²<br><br>
+
+<b>Batas Wilayah :</b><br>
+
+• Utara : Batu Merah<br>
+• Selatan : Honipopu<br>
+• Timur : Karang Panjang<br>
+• Barat : Teluk Ambon
+`);
+
+
+}
+
+polygon2=L.polygon(
+
+[
+
+[-3.6895,128.1905],
+
+[-3.6925,128.1845],
+
+[-3.6875,128.1875]
+
+],
+
+{
+
+color: document.getElementById("warnaPolygon").value,
+
+fillColor: document.getElementById("warnaPolygon").value,
+}
+
+)
+
+.addTo(map);
+
+
+
+polygon2.bindPopup(`
+<div style="width:220px">
+
+<h3 style="margin:0;color:blue;">Wilayah Polygon 2</h3>
+
+<hr>
+
+<b>Luas Wilayah</b><br>
+± 2,5 km²
+
+<br><br>
+
+<b>Batas Wilayah</b>
+
+<ul style="padding-left:18px;margin-top:5px;">
+<li>Utara : Jalan A. Y. Patty</li>
+<li>Selatan : Karang Panjang</li>
+<li>Timur : Batu Merah</li>
+<li>Barat : Urimessing</li>
+</ul>
+
+</div>
+`);
+
+
+
+
+if(document.getElementById("polyline").checked){
+
+
+polyline=L.polyline([
+
+[-3.6895,128.1905],
+
+[-3.6925,128.1845],
+
+[-3.6875,128.1875]
+
+
+],{
+
+
+color: document.getElementById("warnaPolyline").value,
+
+weight:5
+
+
+})
+.addTo(map);
+
+
+
+polyline.bindPopup("Jalur Polyline");
+
+
+}
+
+
+
+}
+
+
+
+
+// =========================
+// Ubah Warna Polygon
+// =========================
+function ubahWarnaPolygon(){
+
+    var warna = document.getElementById("warnaPolygon").value;
+
+    if(polygon){
+        polygon.setStyle({
+            color: warna,
+            fillColor: warna,
+            fillOpacity: 0.4
+        });
+    }
+
+    if(polygon2){
+        polygon2.setStyle({
+            color: warna,
+            fillColor: warna,
+            fillOpacity: 0.4
+        });
+    }
+
+}
+
+// =========================
+// Ubah Warna Polyline
+// =========================
+function ubahWarnaPolyline(){
+
+    var warna = document.getElementById("warnaPolyline").value;
+
+    if(polyline){
+        polyline.setStyle({
+            color: warna
+        });
+    }
+
+}
+// =========================
+// Jalankan awal
+// =========================
+
+
+filterMarker();
+
+tampilLayer();
+setTimeout(function () {
+
+    if (polygon) {
+        polygon.openPopup();
+    }
+
+    if (polygon2) {
+        polygon2.openPopup();
+    }
+
+}, 500);
+
+
+</script>
+
+
+</body>
+</html>
